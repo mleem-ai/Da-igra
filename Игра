@@ -1,0 +1,300 @@
+print()
+print()
+print()
+
+print('Привет! Это игра Кто хочет стать миллионером!')
+print('-' * 20)
+print('Как тебя зовут?')
+name = input('Ответ - ')
+
+print()
+print()
+print()
+
+print('Очень приятно, ' + name)
+print('И так, первый вопрос на тысячу рублей!')
+
+bank = 0
+
+# Список вопросов и ответов с несгораемыми суммами
+questions = [
+    {
+        'question': 'C какого месяца начинается зима?',
+        'options': ['A. Октябрь', 'Б. Ноябрь', 'В. Декабрь', 'Г. Январь'],
+        'correct': 'В',
+        'prize': 1000,
+        'safe': True
+    },
+    {
+        'question': 'Сколько планет в Солнечной системе?',
+        'options': ['A. 7', 'Б. 8', 'В. 9', 'Г. 10'],
+        'correct': 'Б',
+        'prize': 2000,
+        'safe': False
+    },
+    {
+        'question': 'Какая столица Франции?',
+        'options': ['A. Лондон', 'Б. Берлин', 'В. Париж', 'Г. Мадрид'],
+        'correct': 'В',
+        'prize': 3000,
+        'safe': False
+    },
+    {
+        'question': 'Кто написал "Евгения Онегина"?',
+        'options': ['A. Лермонтов', 'Б. Пушкин', 'В. Толстой', 'Г. Достоевский'],
+        'correct': 'Б',
+        'prize': 5000,
+        'safe': True
+    },
+    {
+        'question': 'Сколько будет 2 + 2 * 2?',
+        'options': ['A. 6', 'Б. 8', 'В. 4', 'Г. 10'],
+        'correct': 'А',
+        'prize': 10000,
+        'safe': False
+    },
+    {
+        'question': 'Какое животное самое быстрое на суше?',
+        'options': ['A. Лев', 'Б. Гепард', 'В. Антилопа', 'Г. Ягуар'],
+        'correct': 'Б',
+        'prize': 15000,
+        'safe': False
+    },
+    {
+        'question': 'Какой химический элемент обозначается как Au?',
+        'options': ['A. Серебро', 'Б. Железо', 'В. Золото', 'Г. Алюминий'],
+        'correct': 'В',
+        'prize': 25000,
+        'safe': False
+    },
+    {
+        'question': 'Сколько континентов на Земле?',
+        'options': ['A. 5', 'Б. 6', 'В. 7', 'Г. 8'],
+        'correct': 'В',
+        'prize': 50000,
+        'safe': True
+    },
+    {
+        'question': 'Кто открыл Америку?',
+        'options': ['A. Магеллан', 'Б. Колумб', 'В. Васко да Гама', 'Г. Кук'],
+        'correct': 'Б',
+        'prize': 100000,
+        'safe': False
+    },
+    {
+        'question': 'Какая самая длинная река в мире?',
+        'options': ['A. Амазонка', 'Б. Нил', 'В. Янцзы', 'Г. Миссисипи'],
+        'correct': 'А',
+        'prize': 200000,
+        'safe': False
+    },
+    {
+        'question': 'В каком году человек впервые полетел в космос?',
+        'options': ['A. 1957', 'Б. 1961', 'В. 1969', 'Г. 1955'],
+        'correct': 'Б',
+        'prize': 400000,
+        'safe': True
+    },
+    {
+        'question': 'Сколько костей в теле взрослого человека?',
+        'options': ['A. 196', 'Б. 206', 'В. 216', 'Г. 226'],
+        'correct': 'Б',
+        'prize': 800000,
+        'safe': False
+    },
+    {
+        'question': 'Какая самая высокая гора в мире?',
+        'options': ['A. К2', 'Б. Эверест', 'В. Макалу', 'Г. Канченджанга'],
+        'correct': 'Б',
+        'prize': 1500000,
+        'safe': False
+    },
+    {
+        'question': 'Кто написал картину "Черный квадрат"?',
+        'options': ['A. Кандинский', 'Б. Малевич', 'В. Шагал', 'Г. Пикассо'],
+        'correct': 'Б',
+        'prize': 2500000,
+        'safe': True
+    },
+    {
+        'question': 'Какой газ преобладает в атмосфере Земли?',
+        'options': ['A. Кислород', 'Б. Азот', 'В. Углекислый газ', 'Г. Водород'],
+        'correct': 'Б',
+        'prize': 3000000,
+        'safe': False
+    }
+]
+
+# Подсказки
+hints = {
+    '50x50': True,      # 50 на 50
+    'phone': True,      # Звонок другу
+    'hall': True        # Помощь зала
+}
+
+# Переменная для хранения несгораемой суммы
+safe_bank = 0
+
+# Игровой цикл
+for i, q in enumerate(questions):
+    print()
+    print()
+    print('=' * 50)
+    print(f'Вопрос {i+1} на {q["prize"]:_,} рублей'.replace('_', ' '))
+    
+    if safe_bank > 0:
+        print(f'Несгораемая сумма: {safe_bank:_,} рублей'.replace('_', ' '))
+    
+    print('=' * 50)
+    print(q['question'])
+    print('Варианты ответов:')
+    for option in q['options']:
+        print(option)
+    
+    # Показываем доступные подсказки
+    available_hints = []
+    if hints['50x50']:
+        available_hints.append('1 - 50/50')
+    if hints['phone']:
+        available_hints.append('2 - Звонок другу')
+    if hints['hall']:
+        available_hints.append('3 - Помощь зала')
+    
+    if available_hints:
+        print()
+        print('Доступные подсказки: ' + ', '.join(available_hints))
+    
+    print()
+    user_input = input('Ответ (или введите номер подсказки) - ').upper()
+    
+    # Обработка подсказок
+    used_hint = False
+    
+    if user_input == '1' and hints['50x50']:
+        # Подсказка 50/50
+        hints['50x50'] = False
+        used_hint = True
+        
+        # Оставляем правильный ответ и один неправильный
+        correct_index = ord(q['correct']) - ord('А')
+        options_to_keep = [correct_index]
+        
+        # Выбираем случайный неправильный вариант
+        import random
+        wrong_options = [j for j in range(4) if j != correct_index]
+        options_to_keep.append(random.choice(wrong_options))
+        options_to_keep.sort()
+        
+        print()
+        print('>>> Подсказка 50/50: остаются варианты:')
+        for idx in options_to_keep:
+            print(q['options'][idx])
+        
+        print()
+        ans = input('Теперь ваш ответ - ').upper()
+        
+    elif user_input == '2' and hints['phone']:
+        # Звонок другу
+        hints['phone'] = False
+        used_hint = True
+        
+        # Друг "предполагает" правильный ответ с 70% вероятностью
+        import random
+        if random.random() < 0.7:
+            friend_advice = q['correct']
+            confidence = random.choice(['уверен', 'почти уверен', 'думаю что'])
+        else:
+            # Выбираем случайный неправильный ответ
+            wrong_answers = [chr(ord('А') + i) for i in range(4) if chr(ord('А') + i) != q['correct']]
+            friend_advice = random.choice(wrong_answers)
+            confidence = random.choice(['не уверен', 'кажется', 'возможно'])
+        
+        print()
+        print(f'>>> Звонок другу:')
+        print(f'Друг говорит: "Я {confidence}, что это вариант {friend_advice}"')
+        
+        print()
+        ans = input('Теперь ваш ответ - ').upper()
+        
+    elif user_input == '3' and hints['hall']:
+        # Помощь зала
+        hints['hall'] = False
+        used_hint = True
+        
+        # Зал "голосует" с предпочтением правильного ответа
+        import random
+        votes = [0, 0, 0, 0]
+        correct_index = ord(q['correct']) - ord('А')
+        
+        # Правильный ответ получает больше голосов
+        votes[correct_index] = random.randint(40, 70)
+        remaining = 100 - votes[correct_index]
+        
+        # Распределяем оставшиеся голоса
+        other_indices = [i for i in range(4) if i != correct_index]
+        for i in range(len(other_indices)):
+            if i == len(other_indices) - 1:
+                votes[other_indices[i]] = remaining
+            else:
+                vote = random.randint(5, remaining // 2)
+                votes[other_indices[i]] = vote
+                remaining -= vote
+        
+        print()
+        print('>>> Помощь зала:')
+        for j in range(4):
+            letter = chr(ord('А') + j)
+            print(f'{letter}: {votes[j]}%')
+        
+        print()
+        ans = input('Теперь ваш ответ - ').upper()
+        
+    else:
+        ans = user_input
+    
+    # Проверка ответа
+    if ans == q['correct']:
+        print()
+        print('🎉 Это правильный ответ!')
+        bank = q['prize']
+        print(f'Твой банк: {bank:_,} рублей'.replace('_', ' '))
+        
+        if q['safe']:
+            safe_bank = q['prize']
+            print('🎊 ПОЗДРАВЛЯЕМ! Вы достигли несгораемой суммы! 🎊')
+            print(f'Теперь вы гарантированно уйдете с {safe_bank:_,} рублей!'.replace('_', ' '))
+        
+        if i == len(questions) - 1:
+            print()
+            print('🎉' * 20)
+            print('🎉 ПОЗДРАВЛЯЕМ! Вы выиграли 3 000 000 рублей! 🎉')
+            print('🎉 Вы стали МИЛЛИОНЕРОМ! 🎉')
+            print('🎉' * 20)
+            break
+        else:
+            print()
+            if used_hint:
+                print('Подсказка сработала!')
+            if q['safe']:
+                print('Вы достигли несгораемого уровня! Можете играть дальше без риска!')
+            print('Переходим к следующему вопросу!')
+    else:
+        print()
+        print('❌ К сожалению, ответ неправильный (((')
+        print('Игра окончена')
+        print()
+        
+        if safe_bank > 0:
+            final_prize = safe_bank
+            print(f'Но вы достигли несгораемой суммы и уходите с {final_prize:_,} рублей!'.replace('_', ' '))
+        else:
+            final_prize = 0
+            print('К сожалению, вы не достигли несгораемой суммы и уходите ни с чем.')
+        
+        print(f'Твой выигрыш: {final_prize:_,} рублей'.replace('_', ' '))
+        break
+
+print()
+print()
+print('Спасибо за игру, ' + name + '!')
+print('До новых встреч!')
